@@ -20,6 +20,7 @@
     'data': [
         'security/ir.model.access.csv',
         'view/comissao_wizard_view.xml',
+        'view/sale_order.xml',
         'report/report_comissao_template.xml',
         'report/report_pedido_venda_faturas.xml',
         'view/vendas_wizard_view.xml',
