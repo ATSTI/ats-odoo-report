@@ -41,6 +41,7 @@ class SaleOrder(models.Model):
     moeda_cotacao = fields.Selection([
         ('USD', 'Dólar'),
         ('BRL', 'Real'),
+        ('EUR', 'Euro'),
     ], string='Moeda da cotação', default='USD')
 
     def action_confirm(self):

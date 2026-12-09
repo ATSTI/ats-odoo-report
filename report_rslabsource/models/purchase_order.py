@@ -6,6 +6,7 @@ class PurchaseOrder(models.Model):
     moeda_cotacao = fields.Selection([
         ('USD', 'Dólar'),
         ('BRL', 'Real'),
+        ('EUR', 'Euro'),
     ], string='Moeda do pedido de compra', default='USD')
 
     sale_order_id = fields.Many2one('sale.order', string='Pedido de Venda de Origem')
