@@ -15,13 +15,20 @@
     'maintainer': 'OtavioAndretta <otavio12257@gmail.com>',
     'website': '',
     'depends': [
-        'base','sale','account'
+        'sale',
+        'account',
+        'point_of_sale',
     ],
     'data': [
         'report/report_external_inherit.xml',
         'report/report_faturas_inherit.xml',
         'views/account_move.xml'
     ],
+    "assets": {
+        "point_of_sale.assets": [
+            "report_caldana/static/src/xml/OrderReceipt.xml",
+        ],
+    },
     'installable': True,
     'application': False,
 }

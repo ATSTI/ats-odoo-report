@@ -514,13 +514,5 @@
                 </t>
             </xpath>
         </template>
-        <template id="report_company_fiscal_data_fix"
-                inherit_id="l10n_br_fiscal.report_company_fiscal_data">
-            <xpath expr="//li[@name='l10n_br_company_fiscal_data']" position="attributes">
-                <attribute name="t-if">
-                    (company._get_report_option('report_company_fiscal_data') if hasattr(company, '_get_report_option') else company.company_id._get_report_option('report_company_fiscal_data'))
-                </attribute>
-            </xpath>
-        </template>
     </data>
 </odoo>
