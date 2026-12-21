@@ -12,7 +12,7 @@
     <template id="report_rslabsource_pedido_venda_document">
         <t t-call="web.basic_layout">
             <t t-set="doc" t-value="o"/>
-            <t t-set="currency_symbol" t-value="'US$' if o.moeda_cotacao == 'USD' else 'R$'"/>
+            <t t-set="currency_symbol" t-value="o.get_code_currency()"/>
 
             <div class="page" style="font-family: Arial, sans-serif; font-size: 13px; color: #000;">
 

@@ -1,11 +1,19 @@
 from odoo import models, fields, api
 from datetime import timedelta
+
+CURRENCY_SYMBOLS = {
+    "USD": "US$",
+    "BRL": "R$",
+    "EUR": "€",
+}
+
 class PurchaseOrder(models.Model):
     _inherit = 'purchase.order'
 
     moeda_cotacao = fields.Selection([
         ('USD', 'Dólar'),
         ('BRL', 'Real'),
+        ('EUR', 'Euro')
     ], string='Moeda do pedido de compra', default='USD')
 
     sale_order_id = fields.Many2one('sale.order', string='Pedido de Venda de Origem')
@@ -24,3 +32,7 @@ class PurchaseOrder(models.Model):
                 order.validity_date = order.date_order + timedelta(days=30)
             else:
                 order.validity_date = False
+
+    def get_code_currency(self):
+        self.ensure_one()
+        return CURRENCY_SYMBOLS.get(self.moeda_cotacao, "")

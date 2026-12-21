@@ -1,5 +1,11 @@
 from odoo import fields, models, api
 
+CURRENCY_SYMBOLS = {
+    "USD": "US$",
+    "BRL": "R$",
+    "EUR": "€",
+}
+
 
 class SaleOrder(models.Model):
     _inherit = 'sale.order'
@@ -41,6 +47,7 @@ class SaleOrder(models.Model):
     moeda_cotacao = fields.Selection([
         ('USD', 'Dólar'),
         ('BRL', 'Real'),
+        ('EUR', 'Euro'),
     ], string='Moeda da cotação', default='USD')
 
     def action_confirm(self):
@@ -60,3 +67,7 @@ class SaleOrder(models.Model):
                 order.date_order_month = '%02d' % local_dt.month
             else:
                 order.date_order_month = False
+
+    def get_code_currency(self):
+        self.ensure_one()
+        return CURRENCY_SYMBOLS.get(self.moeda_cotacao, "")
